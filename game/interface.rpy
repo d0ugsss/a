@@ -124,8 +124,13 @@ screen retrato(nome,w,h,emo=0):
 screen ambiente():
     add fundo(s["loc"])
     add Solid(tom(s))
+    if persistent.efeitos and not especial:
+        add Particulas(s["loc"])
     if especial:
-        add especial at aproximar
+        if persistent.efeitos:
+            add especial at aproximar
+        else:
+            add especial
 
 screen say(who, what):
     $ falante = str(who) if who else ""
@@ -240,6 +245,7 @@ screen preferences():
             for name,prop in (("Música","music volume"),("Efeitos","sound volume"),("Velocidade do texto","text speed"),("Avanço automático","auto-forward time")):
                 text name style "titulo" size 30
                 bar value Preference(prop) xsize 730
+            textbutton ("Partículas e reflexos   •   "+("Ativos" if persistent.efeitos else "Desativados")) action ToggleField(persistent,"efeitos")
             textbutton "Pular também falas inéditas" action Preference("skip","toggle")
         vbox:
             pos (1070,238)

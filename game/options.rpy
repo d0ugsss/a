@@ -3,7 +3,7 @@ init -2 python:
     gui.init(1920,1080)
     import vale as v
 define config.name = "Vale-Seco"
-define config.version = "0.9"
+define config.version = "0.9.1"
 define config.save_directory = "ValeSeco-2026"
 define build.name = "ValeSeco"
 define config.main_menu_music = "vale.ogg"
@@ -26,7 +26,7 @@ init python:
     build.classify("**.pyc",None)
     build.classify("game/testes.rpy*",None)
 default s = v.fresh()
-default detalhe = ""
+default persistent.efeitos = True
 default foco = ""
 default especial = ""
 default persistent.galeria = set()

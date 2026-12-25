@@ -17,7 +17,7 @@ Escolha **Capítulo 1** para ler a história original e tomar as cinco decisões
 | M ou Mapa | Viajar entre locais disponíveis |
 | C ou Caderneta | Pagar, rever as pistas, conferir os itens e os últimos registros |
 | Roupas | Trocar de traje em cinco minutos |
-| Vínculos | Conferir a relação com os moradores |
+| Vínculos | Conferir os vínculos e viajar até os moradores disponíveis |
 | H | Ocultar ou mostrar o texto |
 | F | Alternar tela cheia |
 | Esc | Menu da partida ou voltar |
@@ -25,7 +25,7 @@ Escolha **Capítulo 1** para ler a história original e tomar as cinco decisões
 
 O mercado e a feira fecham às 19h. A jornada acaba à 1h. A costura em casa e o trabalho na banca de peixes rendem o bastante para salvar a casa sem depender de romance. O dinheiro na bolsa só reduz a dívida quando é pago pela caderneta. Há sete desfechos principais, com variações pessoais.
 
-A versão 0.9 usa seis fundos pintados, retratos clicáveis, três objetos por local e música e efeitos de ambiente. O primeiro dia é guiado. Depois dele, as atividades são livres. Os encontros de Cássio, Davi, Soraia e Ysolda têm texto e retratos. A aprovação das ilustrações íntimas está pendente.
+A versão 0.9.1 usa seis fundos pintados, retratos clicáveis, três objetos por local e música e efeitos de ambiente. O primeiro dia é guiado. Depois dele, as atividades são livres. Os encontros de Cássio, Davi, Soraia e Ysolda têm texto e retratos. A aprovação das ilustrações íntimas está pendente.
 
 ## Arte local opcional
 
@@ -43,7 +43,15 @@ Reinicie o jogo depois de adicionar os arquivos. As imagens pessoais entram só 
 ## Testes e distribuição
 
 - Rode `python tests/test_regras.py` para conferir os horários, os sete resultados, a economia, a gravidez, os bônus e os limites.
-- Use `renpy.sh /caminho/do/projeto lint` e `renpy.sh /caminho/do/projeto test` em ambiente de desenvolvimento isolado. O teste de persistência usa a posição 03.
+- Use `renpy.sh /caminho/do/projeto lint` e `renpy.sh /caminho/do/projeto test` em ambiente de desenvolvimento isolado. O teste de persistência usa a posição 03 na página reservada 903.
 - No launcher, escolha **Build Distributions** e selecione Windows. A distribuição não inclui os testes nem a pasta de salvamentos.
 
 Fontes Lora e DM Sans sob a SIL Open Font License, com cópias em game. Ilustrações, música e efeitos preparados para este projeto. O jogo não depende de serviços externos durante a partida.
+
+## Mudanças em 0.9.1
+
+- O prólogo breve reproduz as contas e os vínculos das rotas correspondentes do capítulo completo.
+- A previsão de moradores no mapa leva em conta o deslocamento. O painel de vínculos oferece viagem direta quando o personagem está acessível.
+- A caderneta mostra o progresso do acordo do sétimo dia. Ao fechar o dia, Mila pode pagar a diferença antes da conversa com o pai.
+- O vidro de Téo mostra reflexos da vila. É possível desligar os movimentos e as partículas nas opções.
+- Os testes de interface incluem os sete desfechos. Alguns cenários recebem um estado de campanha preparado para verificar a decisão final.

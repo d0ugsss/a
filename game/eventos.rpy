@@ -123,6 +123,8 @@ label objeto:
 
 label descanso:
     show screen ambiente
+    if s["rep"] < -8:
+        jump desfecho
     if s["day"]>=30:
         if s["coins"] and s["due"]:
             menu:
@@ -142,6 +144,12 @@ label descanso:
         "Nivaldo" "Então deixa a chave do portão comigo. Saio pra te buscar quando acabar o turno."
         $ s=v.change(s,friend="Téo",love=1)
     if s["day"]==7 and v.flag(s,"prazo"):
+        if s["due"]>306 and s["coins"]:
+            menu:
+                "Abater o que falta para cumprir a promessa a Nivaldo":
+                    $ s=v.pay(s,s["due"]-306)
+                "Guardar as moedas e admitir que não cumpriu o acordo":
+                    pass
         if s["due"]<=306:
             "Nivaldo puxou o papel do anúncio de dentro do cinto. Rasgou em quatro para acender o fogo."
             "Nivaldo" "Confere. Chegou no que prometeu. Amanhã vou com você cobrar o resto das encomendas."

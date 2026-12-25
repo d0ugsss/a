@@ -10,6 +10,7 @@ label lente:
     "Téo" "Custou. Olha por aqui, na parte mais grossa."
     "Mila" "Eu tô vendo seu nariz."
     "Téo" "Inclina."
+    show screen memoria_vidro(3)
     "Por um instante ela viu o balcão de Beraldo. Havia um homem apoiado nos cotovelos, de costas para a rua."
     "Mila" "Faz de novo."
     "Téo" "Não sou eu que faço. Ele guarda o que fica na frente."
@@ -17,6 +18,7 @@ label lente:
     "Téo" "O que perguntou quanto custava derrubar a nossa parede."
     "Mila" "A gente tem quatro. Ele escolheu uma?"
     "Téo" "A que dá pro poço. Espera, tem mais."
+    show screen memoria_vidro(3,"selo")
     "Uma mão pousou sobre o balcão. A unha do indicador era preta. O homem abriu um mapa, alisou as pontas e cobriu a casa deles com uma moeda."
     "Mila" "Tem uma marca na moeda."
     "Téo" "Tem cinco riscos."
@@ -26,7 +28,9 @@ label lente:
     "Téo" "A costura. É a mãe que faz assim."
     "Mila" "A mãe faz pra metade dessa rua."
     "Téo" "Agora olha a ponta."
+    show screen memoria_vidro(0)
     "O caco devolveu a imagem de uma mesa mais baixa. Era a da cozinha. Pela abertura de uma porta, Mila reconheceu o próprio armário."
+    hide screen memoria_vidro
     "Mila" "Téo. Onde você deixou isso?"
     "Téo" "Na prateleira."
     "Mila" "A prateleira fica de frente pro meu quarto."
@@ -118,6 +122,8 @@ label feitico:
 
 label fonte:
     "Mila precisou arregaçar a manga até o ombro para alcançar a ranhura. O lodo cedeu antes que ela sentisse a pedra."
+    if "Davi" not in v.roster(s):
+        "Mila reconheceu a bolsa de Davi no meio dos cestos. O rapaz tinha desviado da rota para entregar uma carta ali."
     "Davi" "Não põe a mão aí."
     "Mila" "Davi? Segura minha caderneta."
     "Davi" "Deixa eu guardar essa carta primeiro."
@@ -134,7 +140,9 @@ label fonte:
     "Davi" "Tem alguém lá."
     "Mila" "Atrás de mim?"
     "Davi" "Dentro."
+    show screen memoria_vidro(4,"selo")
     "O mesmo homem do balcão enchia um cantil. Trazia uma vara marcada de palmo em palmo, igual à que Nivaldo usava para medir corda."
+    hide screen memoria_vidro
     "Mila" "Você conhece?"
     "Davi" "Entreguei coisa pra ele três vezes."
     "Mila" "Onde?"
@@ -178,6 +186,7 @@ label fonte:
 
 label banhos:
     "A casa de banhos cheirava a madeira molhada. Pela porta sem folha entrava o vento do parque. Uma mulher cobrira a abertura do vestiário com um tapete."
+    "Soraia tinha saído da taverna com um cesto de roupa e vinha pelo pátio dos fundos."
     "Soraia" "Mila? Se for tomar banho, a água da esquerda é mais quente."
     "Mila" "Vim pelo armário oito."
     "Soraia" "Vai ter trabalho. Levaram as portas hoje cedo."
@@ -188,7 +197,7 @@ label banhos:
     "Soraia" "Espera um pouco."
     "Soraia trouxe a lamparina pelo cabo e ficou de lado para não fazer sombra."
     "Soraia" "É a impressão de uma chave?"
-    "Mila" "É. O que você tá fazendo aqui a essa hora?"
+    "Mila" "É. E esse cesto a essa hora?"
     "Soraia" "Beraldo mandou buscar as toalhas da taverna."
     "Mila" "E por que trouxe uma faca?"
     "Soraia" "Porque arrancaram a porta."
@@ -235,6 +244,8 @@ label banhos:
 
 label arquivo:
     "O tampo da escrivaninha estava coberto de pó, salvo uma meia-lua limpa na altura de um cotovelo."
+    if "Nino" not in v.roster(s):
+        "No corredor, uma chave girou. Alguém voltava ao solar para buscar o que esquecera."
     "Nino" "Não empurra a gaveta."
     "Mila" "Eu só encostei."
     "Nino" "É que ela cai lá atrás. A gente tem que tirar o móvel do lugar pra pegar."

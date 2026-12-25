@@ -12,17 +12,20 @@ label resumo:
     "A casa em que Mila nascera valia quatrocentas moedas para Tobias. Fora esse o preço que o pai dera ao lugar quando assinara o empréstimo."
     "Trinta dias. Rosa pôs o contrato na mesa e afastou a chaleira para o papel não enrolar."
     menu:
-        "Remendar o avental de Bento e fazer bolsos com Rosa.":
-            $ s = v.change(s,rebate=8,friend="Rosa",love=3,rep=1)
+        "Remendar o avental e entregar os oito bolsos em casa. Abater oito moedas.":
+            $ s = v.change(s,rebate=8,friend="Rosa",love=3)
             $ s = v.change(s,friend="Bento",love=3)
+            $ s = v.change(s,friend="Tobias",love=1)
         "Trabalhar para Tobias e Anselmo e abater dezesseis moedas.":
             $ s = v.change(s,rebate=16,friend="Tobias",love=3)
             $ s = v.change(s,friend="Anselmo",love=1)
+            $ s = v.change(s,friend="Nivaldo",love=1)
     menu:
         "Pedir a Nivaldo sete dias para chegar ao saldo de 306 moedas.":
             $ s = v.change(s,friend="Nivaldo",love=2,flag="prazo")
         "Receber propostas pela casa. A venda exige quatro votos.":
             $ s = v.change(s,friend="Rosa",love=1,flag="visita")
+            $ s = v.change(s,friend="Téo",love=1)
     "De madrugada, Téo contou onde passava as noites. Vinte turnos na taverna para pagar o vidro que quebrara a pedradas."
     menu:
         "Deixar que Téo conte amanhã.":
@@ -56,14 +59,14 @@ label explorar:
     $ ac,alvo = _return
     show screen ambiente
     if ac=="go":
-        $ s=v.change(s,15,loc=alvo)
+        $ s=v.travel(s,alvo)
         with Dissolve(.18)
     elif ac=="wait":
         $ s=v.change(s,alvo)
     elif ac=="sleep":
         jump descanso
     elif ac=="dress":
-        $ s=v.change(s,5,dress=alvo)
+        $ s=v.change(s,5 if alvo!=s["dress"] else 0,dress=alvo)
         $ renpy.notify("Mila vestiu "+v.WARD[alvo]+".")
     elif ac=="pay":
         $ s=v.pay(s,alvo)

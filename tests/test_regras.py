@@ -52,4 +52,29 @@ class TestVale(unittest.TestCase):
             rates=[v.rates(v.change(v.fresh(),loc=i,dress=d))[1] for d in range(4)]
             self.assertEqual(max(rates)-min(rates),2)
 
+    def test_mapa(self):
+        for day in (2,5,9,15,25,30):
+            for t in (420,685,700,710,715,720,1055,1065,1070,1095,1315,1325,1475,1485,1490):
+                s=v.change(v.fresh(),day=day,t=t)
+                for i in range(len(v.LOCS)):
+                    u=v.travel(s,i)
+                    if v.travel_ok(s,i):
+                        self.assertEqual(v.roster(s,i,15),v.roster(u))
+                        self.assertEqual(u["t"],t+15)
+                    else:
+                        self.assertEqual(s,u)
+
+    def test_atalhos(self):
+        for n in v.INFO:
+            for day in (2,7,16,29):
+                for t in range(420,1500,30):
+                    s=v.change(v.fresh(),day=day,t=t)
+                    dest=v.destination(s,n)
+                    if dest is not None:
+                        self.assertIn(n,v.roster(v.travel(s,dest)))
+    def test_limite_do_dia(self):
+        s=v.change(v.fresh(),day=16,t=1485)
+        self.assertFalse(v.travel_ok(s,2))
+        self.assertFalse(v.income_ok(s))
+
 if __name__=="__main__":unittest.main()

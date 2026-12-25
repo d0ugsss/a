@@ -25,7 +25,6 @@ define encontros = {
 
 label visita:
     $ n=foco
-    $ a=s["bond"][n]
     $ dito=falas[n][s["visits"].get(n,0)%3]
     "[n]" "[dito]"
     if n=="Téo" and not v.flag(s,"lente"):
@@ -36,7 +35,8 @@ label visita:
         jump tribunal
     if n in s["pairs"] and len(s["pairs"])>1 and not v.flag(s,"ciume"+n):
         call ciumes
-        $ a=s["bond"][n]
+        if s["rep"] < -8 or s["t"]>=1500:
+            jump explorar
     if n=="Geraldo" and not v.flag(s,"vigia"):
         "Mila seguiu a direção do olhar dele. A tábua solta nos fundos dos banhos dava para os vestiários."
         menu:
@@ -53,6 +53,7 @@ label visita:
     if s["dress"]==2 and n=="Cássio" and not v.flag(s,"capuz"):
         "Cássio" "Essa capa segura a chuva. Vamos por cima da pedra, ganho meia hora pra te mostrar as nascentes."
         $ s=v.change(s,friend=n,love=2,flag="capuz",item="Atalho da mata")
+    $ a=s["bond"][n]
     menu:
         "Conversar durante meia hora   •   Aproximar-se" if ("fala",n) not in s["daily"]:
             $ d=dict(s["visits"])
@@ -159,6 +160,7 @@ label encontro:
             "Mila encostou a mão na nuca de [n]. O primeiro beijo saiu torto. Quando se afastaram, os dois estavam rindo."
             "Mila" "Espera. Dessa vez deixa eu acertar."
             $ persistent.galeria.add(n)
+            $ s=v.change(s,flags={f for f in s["flags"] if not f.startswith("ciume")})
             $ s=v.change(s,pairs=s["pairs"]+[n],friend=n,love=2,style=1,note="Primeiro beijo com "+n+".")
             $ especial=""
             stop sound fadeout 1.0

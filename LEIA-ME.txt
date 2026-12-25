@@ -1,4 +1,4 @@
-VALE-SECO    •    A CADERNETA VERDE    •    0.9
+VALE-SECO    •    A CADERNETA VERDE    •    0.9.1
 
 Extraia a pasta completa antes de abrir ValeSeco.exe.
 
@@ -8,6 +8,7 @@ Para ler a história desde a primeira conversa, escolha Capítulo 1.
 
 M abre o mapa. C abre a caderneta. F alterna tela cheia.
 Clique nos nomes dos objetos e nos retratos para interagir.
+Em Vínculos, escolha um morador de outro lugar para viajar até ele.
 Para abater a dívida, abra Caderneta e escolha quanto pagar.
 Você pode consultar as pistas e a ajuda dentro da mesma tela.
 

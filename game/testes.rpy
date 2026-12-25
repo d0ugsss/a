@@ -21,6 +21,7 @@ testcase comeco:
     advance until screen "choice"
     click "Dar a Téo"
     advance until screen "vila"
+    $ assert s["due"]==384 and s["bond"]["Tobias"]==3 and s["bond"]["Nivaldo"]==3
 
 testcase painel:
     click "Começar"
@@ -56,6 +57,12 @@ testcase painel:
     click "Voltar"
     click "Opções"
     pause .35
+    click "Partículas e reflexos"
+    pause .2
+    $ assert not persistent.efeitos
+    click "Partículas e reflexos"
+    pause .2
+    $ assert persistent.efeitos
     assert screen "preferences"
     click "Voltar"
     pause .35
@@ -162,6 +169,13 @@ testcase jornada:
     click "Exigir a leitura"
     advance until screen "vila"
     $ assert v.flag(s,"publico") and s["due"]<320
+    $ s=v.change(s,day=30,coins=s["due"])
+    click "Dormir"
+    click "Encerrar o dia"
+    advance until screen "choice"
+    click "Entregar a Tobias"
+    advance until screen "main_menu"
+    $ assert "conselho" in persistent.galeria
 
 testcase encontro:
     click "Começar"
@@ -220,6 +234,16 @@ testcase encontro:
     click "Aceitar juntos"
     advance until screen "vila"
     $ assert v.flag(s,"noiteCássio")
+    $ s=v.change(s,coins=s["due"])
+    click "Caderneta"
+    click "Pagar o máximo"
+    pause .35
+    click "Caderneta"
+    click "Escolher o desfecho"
+    advance until screen "choice"
+    click "Ler o desfecho"
+    advance until screen "main_menu"
+    $ assert "par" in persistent.galeria
 
 testcase fim:
     click "Começar"
@@ -232,12 +256,14 @@ testcase fim:
     advance until screen "choice"
     click "Acordar Rosa"
     advance until screen "vila"
+    $ assert s["due"]==392 and s["rep"]==0 and s["bond"]["Tobias"]==1
     $ s=v.change(s,day=30,coins=395)
     click "Dormir"
     click "Encerrar o dia"
     advance until screen "choice"
     click "Entregar a Tobias"
     advance until screen "main_menu"
+    $ assert "casa" in persistent.galeria
     click "Galeria"
     pause .35
     assert "Voltar"
@@ -255,6 +281,7 @@ testcase arquivos:
     click "Acordar Rosa"
     advance until screen "vila"
     click "Salvar"
+    run FilePage("903")
     click "Posição 03"
     pause .5
     if screen "confirm":
@@ -273,6 +300,7 @@ testcase arquivos:
         click "Sim"
     advance until screen "vila"
     $ assert s["t"] == 420
+    run FilePage("1")
 
 testcase calendario:
     click "Começar"
@@ -299,3 +327,139 @@ testcase calendario:
     click "Dar o quarto voto"
     advance until screen "main_menu"
     $ assert "venda" in persistent.galeria
+
+testcase perda:
+    click "Começar"
+    advance until screen "choice"
+    click "Prólogo breve"
+    advance until screen "choice"
+    click "Remendar"
+    advance until screen "choice"
+    click "Pedir a Nivaldo"
+    advance until screen "choice"
+    click "Acordar Rosa"
+    advance until screen "vila"
+    $ s=v.change(s,day=30)
+    click "Dormir"
+    click "Encerrar o dia"
+    advance until screen "main_menu"
+    $ assert "partida" in persistent.galeria
+
+testcase exilio:
+    click "Começar"
+    advance until screen "choice"
+    click "Prólogo breve"
+    advance until screen "choice"
+    click "Remendar"
+    advance until screen "choice"
+    click "Pedir a Nivaldo"
+    advance until screen "choice"
+    click "Acordar Rosa"
+    advance until screen "vila"
+    $ s=v.change(s,day=12,rep=-8)
+    click "Mapa"
+    click "Taverna"
+    advance until screen "vila"
+    click "Freguesia"
+    advance until screen "choice"
+    click "Guardar a bolsa"
+    advance until screen "main_menu"
+    $ assert "exilio" in persistent.galeria
+
+testcase oficina:
+    click "Começar"
+    advance until screen "choice"
+    click "Prólogo breve"
+    advance until screen "choice"
+    click "Remendar"
+    advance until screen "choice"
+    click "Pedir a Nivaldo"
+    advance until screen "choice"
+    click "Acordar Rosa"
+    advance until screen "vila"
+    click "Rosa"
+    advance until screen "choice"
+    click "Conversar durante"
+    advance until screen "choice"
+    click "Pedir que Rosa"
+    advance until screen "vila"
+    click "Costura"
+    advance until screen "vila"
+    $ assert v.flag(s,"oficina")
+    $ s=v.change(s,day=30,coins=s["due"])
+    click "Dormir"
+    click "Encerrar o dia"
+    advance until screen "choice"
+    click "Entregar a Tobias"
+    advance until screen "main_menu"
+    $ assert "oficina" in persistent.galeria
+
+testcase agenda:
+    click "Começar"
+    advance until screen "choice"
+    click "Prólogo breve"
+    advance until screen "choice"
+    click "Remendar"
+    advance until screen "choice"
+    click "Pedir a Nivaldo"
+    advance until screen "choice"
+    click "Acordar Rosa"
+    advance until screen "vila"
+    click "Vínculos"
+    click "Cássio"
+    advance until screen "vila"
+    $ assert s["loc"]==2 and "Cássio" in v.roster(s)
+    click "Ervas"
+    advance until screen "vila"
+    $ assert "Alecrim" in s["bag"]
+    click "Vínculos"
+    click "Anselmo"
+    advance until screen "vila"
+    click "Anselmo"
+    advance until screen "choice"
+    click "Conversar durante"
+    advance until screen "vila"
+    $ assert "Alecrim" not in s["bag"] and s["coins"]==8
+
+testcase ciumes:
+    click "Começar"
+    advance until screen "choice"
+    click "Prólogo breve"
+    advance until screen "choice"
+    click "Remendar"
+    advance until screen "choice"
+    click "Pedir a Nivaldo"
+    advance until screen "choice"
+    click "Acordar Rosa"
+    advance until screen "vila"
+    $ s=v.change(s,pairs=["Cássio","Soraia"],friend="Cássio",love=13)
+    click "Vínculos"
+    click "Cássio"
+    advance until screen "vila"
+    click "Cássio"
+    advance until screen "choice"
+    click "Encerrar o outro"
+    advance until screen "choice"
+    click "Despedir"
+    advance until screen "vila"
+    $ assert s["pairs"]==["Cássio"]
+
+testcase prazo:
+    click "Começar"
+    advance until screen "choice"
+    click "Prólogo breve"
+    advance until screen "choice"
+    click "Trabalhar para Tobias"
+    advance until screen "choice"
+    click "Pedir a Nivaldo"
+    advance until screen "choice"
+    click "Deixar que Téo"
+    advance until screen "vila"
+    $ assert s["due"]==384 and s["bond"]["Tobias"]==3 and s["bond"]["Nivaldo"]==3
+    $ s=v.change(s,day=7,coins=100)
+    click "Dormir"
+    click "Encerrar o dia"
+    advance until screen "choice"
+    click "Abater o que falta"
+    advance until screen "vila"
+    $ assert s["day"]==8 and s["due"]==306 and s["coins"]==27 and "visita" not in s["flags"]

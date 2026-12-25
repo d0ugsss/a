@@ -49,7 +49,7 @@ screen vila():
         for label_,part in (("Caderneta","Caderneta"),("Vínculos","Vínculos"),("Roupas","Roupas")):
             textbutton label_ action SetScreenVariable("tab",part)
         $ job,gain,dur=v.rates(s)
-        textbutton ("%s  ·  +%d  ·  %dh%02d"%(job,gain,dur//60,dur%60)) action (Return(("work",0)) if v.income_ok(s) else None) background "#684124" hover_background "#985731"
+        textbutton (v.work_reason(s) or "%s  ·  +%d  ·  %dh%02d"%(job,gain,dur//60,dur%60)) action (Return(("work",0)) if v.income_ok(s) else None) background "#684124" hover_background "#985731"
         textbutton "Esperar" action SetScreenVariable("tab","Tempo")
         textbutton "Dormir" action SetScreenVariable("tab","Dormir")
         textbutton "Salvar" action ShowMenu("save")
@@ -78,7 +78,7 @@ screen vila():
                     for i,place in enumerate(v.LOCS):
                         $ aberto = s["day"]>=v.START[i]
                         button at brilhar:
-                            action (Return(("go",i)) if aberto and i!=l else None)
+                            action (Return(("go",i)) if v.travel_ok(s,i) else None)
                             padding (5,5)
                             fixed:
                                 xysize (451,306)
@@ -89,20 +89,25 @@ screen vila():
                                 vbox:
                                     pos (15,221)
                                     text place style "titulo" size 29
-                                    text (fechamento(i) if not aberto else "Você está aqui" if i==l else "15 min    /    %d presentes"%len(v.roster(s,i))) style "miudo"
+                                    text (fechamento(i) if not aberto else "Você está aqui" if i==l else "Viagem encerrada" if not v.travel_ok(s,i) else "15 min    /    %d na chegada"%len(v.roster(s,i,15))) style "miudo"
             if tab=="Vínculos":
+                text "Selecione uma pessoa em outro local para viajar." style "miudo" pos (296,23)
                 grid 4 4:
                     ypos 112
                     spacing 13
                     for n,(idade,papel,rotina) in v.INFO.items():
-                        frame:
+                        $ dest=v.destination(s,n)
+                        button:
                             background "#213733"
-                            padding (15,13)
-                            xysize (344,142)
+                            hover_background "#734024"
+                            insensitive_background "#1b312e"
+                            action (Return(("go",dest)) if dest is not None and v.travel_ok(s,dest) else None)
+                            padding (15,8)
+                            xysize (344,150)
                             vbox:
                                 text ("%s  ·  %d"%(n,idade)) style "titulo" size 26
-                                text papel size 22
-                                text ("Afeto  %d / 20%s"%(s["bond"][n],"    •    Romance" if n in s["pairs"] else "")) style "miudo" size 20
+                                text (papel+"   ·   "+("Par  " if n in s["pairs"] else "Afeto ")+"%d / 20"%s["bond"][n]) size 21
+                                text v.social(s,n) style "miudo" size 21
                                 null height 5
                                 bar value StaticValue(s["bond"][n],20) xsize 300 ysize 7
             if tab=="Roupas":
@@ -116,24 +121,31 @@ screen vila():
                             selected s["dress"]==i
                             vbox:
                                 if i==0:
-                                    add Transform(Crop((77,71,300,655),"art/familia.webp"),xysize=(331,534),fit="cover")
+                                    fixed:
+                                        xysize (331,534)
+                                        add Solid("#edcca6")
+                                        add Transform(Crop((77,71,300,655),"art/familia.webp"),xysize=(244,534)) xalign .5
                                 else:
                                     add quadro(i-1,331,534)
                                 text traje xalign .5 size 25
                                 text ("Casa","Mercado","Floresta e solar","Taverna e parque")[i] style "miudo" xalign .5
             if tab=="Caderneta":
-                vbox:
+                viewport:
                     ypos 98
-                    xsize 863
-                    spacing 16
-                    text cap(s) style "titulo" size 34
-                    text v.need(s) size 29
-                    text ("Humor  %+d     •     Reputação  %+d     •     %s"%(s["mood"],s["rep"],"Ousada" if s["style"]>1 else "Prudente" if s["style"]<0 else "Curiosa")) style "miudo" size 26
-                    text "Na bolsa" style "titulo" size 30
-                    text "  •  ".join(s["bag"]) size 23
-                    text "Últimos registros" style "titulo" size 30
-                    for registro in s["log"]:
-                        text registro size 22
+                    xysize (872,675)
+                    mousewheel True
+                    draggable True
+                    vbox:
+                        xsize 844
+                        spacing 13
+                        text cap(s) style "titulo" size 34
+                        text v.need(s) size 29
+                        text ("Humor  %+d     •     Reputação  %+d     •     %s"%(s["mood"],s["rep"],"Ousada" if s["style"]>1 else "Prudente" if s["style"]<0 else "Curiosa")) style "miudo" size 26
+                        text "Na bolsa" style "titulo" size 30
+                        text "  •  ".join(s["bag"]) size 23
+                        text "Últimos registros" style "titulo" size 30
+                        for registro in s["log"]:
+                            text registro size 22
                 vbox:
                     xpos 924
                     ypos 99
@@ -143,7 +155,7 @@ screen vila():
                     if s["due"]:
                         for num in (5,20,400):
                             textbutton ("Pagar até %d moedas"%num if num<400 else "Pagar o máximo") action (Return(("pay",num)) if s["coins"] else None)
-                        text ("Até o fim do 7º dia, tente chegar a 306 moedas de saldo." if v.flag(s,"prazo") and s["day"]<=7 else "A cobrança termina na noite do dia 30.") size 24
+                        text ("No 7º dia, o saldo deve ser de no máximo 306 moedas. Faltam abater %d."%max(0,s["due"]-306) if v.flag(s,"prazo") and s["day"]<=7 else "A cobrança termina na noite do dia 30.") size 24
                     else:
                         text "A casa está paga. Você pode continuar explorando até o dia 30." size 25
                         textbutton "Escolher o desfecho" action Return(("end",0))

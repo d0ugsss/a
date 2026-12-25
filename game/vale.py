@@ -31,16 +31,46 @@ def shift(s):
 def clock(s):
     return "%02d:%02d"%((s["t"]//60)%24,s["t"]%60)
 
-def roster(s,loc=None):
+def roster(s,loc=None,delay=0):
     if loc is None: loc=s["loc"]
+    if s["day"]<START[loc] or s["t"]+delay>=1500: return []
     group=[]
     for i,(n,(_,_,routine)) in enumerate(INFO.items()):
         # Variação diária de até vinte minutos nas trocas de turno, estável após carregar.
         delta=((i*13+s["day"]*7)%5-2)*10
-        pos=routine[sum(s["t"]+delta>=m for m in (720,1080,1320))]
+        pos=routine[sum(s["t"]+delay+delta>=m for m in (720,1080,1320))]
         if pos==str(loc) and not (n in ("Goraz","Nino","Aldric") and s["day"]<15):
             group.append(n)
     return group
+
+def travel_ok(s,loc):
+    return 0<=loc<len(LOCS) and s["day"]>=START[loc] and loc!=s["loc"] and s["t"]+15<1500
+
+def travel(s,loc):
+    if not travel_ok(s,loc):
+        return s
+    return change(s,15,loc=loc)
+
+def destination(s,name):
+    for i in range(len(LOCS)):
+        if name in roster(s,i,0 if i==s["loc"] else 15):
+            return i
+    return None
+
+def social(s,name):
+    dest=destination(s,name)
+    if dest is None:
+        return "Indisponível"
+    if dest==s["loc"]:
+        return "Aqui agora"
+    return LOCS[dest]+"  ·  15 min"
+
+def work_reason(s):
+    if ("job",s["loc"]) in s["daily"]:
+        return "Turno concluído"
+    if not income_ok(s):
+        return "Expediente encerrado"
+    return ""
 
 def flag(s,k): return k in s["flags"]
 def need(s):
