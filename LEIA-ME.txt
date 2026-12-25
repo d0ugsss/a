@@ -1,0 +1,15 @@
+VALE-SECO    •    A CADERNETA VERDE    •    0.9
+
+Extraia a pasta completa antes de abrir ValeSeco.exe.
+
+Para testar a exploração imediatamente, selecione Começar e Prólogo breve.
+Escolha as três decisões e converse com Téo em casa no dia 2.
+Para ler a história desde a primeira conversa, escolha Capítulo 1.
+
+M abre o mapa. C abre a caderneta. F alterna tela cheia.
+Clique nos nomes dos objetos e nos retratos para interagir.
+Para abater a dívida, abra Caderneta e escolha quanto pagar.
+Você pode consultar as pistas e a ajuda dentro da mesma tela.
+
+Os encontros usam texto e retratos. É possível usar ilustrações próprias.
+Veja README.md para conhecer os nomes de arquivo e a pasta opcional.
