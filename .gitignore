@@ -1,0 +1,11 @@
+*.rpyc
+*.pyc
+__pycache__/
+game/cache/
+game/saves/
+game/pessoal/
+log.txt
+traceback.txt
+errors.txt
+*.bak
+*.save
